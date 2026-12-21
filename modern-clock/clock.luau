@@ -11,8 +11,28 @@
 
 local format = require("./lib/format.luau")
 
-local anurati = noctalia.loadFont("fonts/Anurati.otf") or "sans-serif"
-local poppins = noctalia.loadFont("fonts/Poppins.ttf") or "sans-serif"
+-- Resolve bundled fonts through Noctalia's plugin directory as well: when the
+-- plugin is loaded from a materialized source, relative paths can fail to
+-- resolve in the host's font loader.
+local function load_bundled_font(relative_path)
+  local family = noctalia.loadFont(relative_path)
+  if family ~= nil then
+    return family
+  end
+  if type(noctalia.pluginDir) == "function" then
+    local plugin_dir = noctalia.pluginDir()
+    if plugin_dir ~= nil then
+      family = noctalia.loadFont(plugin_dir .. "/" .. relative_path)
+      if family ~= nil then
+        return family
+      end
+    end
+  end
+  return nil
+end
+
+local anurati = load_bundled_font("fonts/Anurati.otf") or "sans-serif"
+local poppins = load_bundled_font("fonts/Poppins.ttf") or "sans-serif"
 
 local DEFAULT_DAY_COLOR = "#FFFFFF"
 local DEFAULT_DATE_COLOR = "#FFFFFF"
