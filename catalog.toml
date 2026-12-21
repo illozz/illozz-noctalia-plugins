@@ -1,0 +1,14 @@
+# Generated plugin catalog for Noctalia plugin sources.
+# The per-plugin plugin.toml remains authoritative.
+
+[[plugin]]
+id           = "illozz/modern-clock"
+name         = "Modern Clock"
+version      = "1.0.0"
+author       = "illozz"
+license      = "GPL-3.0-only"
+icon         = "clock"
+description  = "A modern desktop clock ported from the KDE Modern Clock widget: Anurati weekday, Poppins date and time, with the original appearance controls."
+plugin_api   = 3
+tags         = ["clock", "desktop", "time", "date", "minimal"]
+dependencies = []

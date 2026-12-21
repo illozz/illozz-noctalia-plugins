@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "name": "Modern Clock"
+  },
+  "settings": {
+    "background": {
+      "label": "Background",
+      "description": "Let Noctalia draw its rounded surface behind the clock. Off keeps the widget transparent like the KDE original."
+    },
+    "background_color": {
+      "label": "Background colour",
+      "description": "Host panel fill colour. Accepts a palette role or a hex colour; handled by Noctalia."
+    },
+    "background_opacity": {
+      "label": "Background opacity",
+      "description": "Opacity of the host panel surface, from 0 to 1."
+    },
+    "background_radius": {
+      "label": "Background corner radius",
+      "description": "Corner radius of the host panel surface in logical pixels."
+    },
+    "background_padding": {
+      "label": "Background padding",
+      "description": "Space between the host panel edge and the clock text in logical pixels."
+    },
+    "show_day": {
+      "label": "Show day",
+      "description": "Show the uppercase weekday line in the Anurati font."
+    },
+    "day_font_size": {
+      "label": "Day font size",
+      "description": "Pixel size of the weekday line."
+    },
+    "day_letter_spacing": {
+      "label": "Day letter spacing",
+      "description": "Extra pixels between weekday characters."
+    },
+    "day_font_color": {
+      "label": "Day colour",
+      "description": "Colour of the weekday line."
+    },
+    "show_date": {
+      "label": "Show date",
+      "description": "Show the uppercase date line in the Poppins font."
+    },
+    "date_font_size": {
+      "label": "Date font size",
+      "description": "Pixel size of the date line."
+    },
+    "date_letter_spacing": {
+      "label": "Date letter spacing",
+      "description": "Extra pixels between date characters."
+    },
+    "date_format": {
+      "label": "Date format",
+      "description": "Qt-style date pattern such as dd MMM yyyy, or a Noctalia strftime pattern such as %d %b %Y. The result is shown in uppercase."
+    },
+    "date_font_color": {
+      "label": "Date colour",
+      "description": "Colour of the date line."
+    },
+    "show_time": {
+      "label": "Show time",
+      "description": "Show the time line in the Poppins font."
+    },
+    "time_font_size": {
+      "label": "Time font size",
+      "description": "Pixel size of the time line."
+    },
+    "time_letter_spacing": {
+      "label": "Time letter spacing",
+      "description": "Extra pixels between time characters."
+    },
+    "use_24_hour_format": {
+      "label": "Use 24-hour format",
+      "description": "Show hours from 00 to 23 without AM/PM (default). Off uses a 12-hour clock with AM/PM."
+    },
+    "time_character": {
+      "label": "Time decoration character",
+      "description": "Text placed on both sides of the time, for example - gives - 20:53 -. Leave empty for no decoration."
+    },
+    "time_font_color": {
+      "label": "Time colour",
+      "description": "Colour of the time line."
+    }
+  }
+}

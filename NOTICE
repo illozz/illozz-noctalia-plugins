@@ -1,0 +1,45 @@
+Modern Clock for Noctalia Shell
+===============================
+
+Original work
+-------------
+"Modern Clock" KDE Plasma widget, including its design and the bundled Anurati
+and Poppins fonts:
+
+  Copyright (C) 2024 Prayag Jain <prayagjain2@gmail.com>
+  https://github.com/Prayag2/kde_modernclock
+
+Modified version
+----------------
+Noctalia Shell desktop-widget port, modified from the original KDE Plasma
+widget for Noctalia Shell on 2026-12-21:
+
+  Copyright (C) 2026 illozz
+
+This is a modified version of the original work. The Noctalia port replaces the
+KDE Plasma/QML implementation with Noctalia's Lua/Luau plugin API while keeping
+the original clock layout, fonts and appearance settings. It is not affiliated
+with or endorsed by the original author.
+
+Licence
+-------
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License only.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full licence text is in the LICENSE file in this directory.
+
+Bundled fonts
+-------------
+- Poppins: Copyright 2014-2019 Indian Type Foundry
+  (info@indiantypefoundry.com). Licensed under the SIL Open Font License,
+  Version 1.1; see fonts/Poppins-OFL.txt.
+- Anurati: sourced from the original KDE Modern Clock repository by Prayag
+  Jain. No separate font licence file was included in that repository.

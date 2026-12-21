@@ -1,0 +1,219 @@
+# SPDX-FileCopyrightText: 2024 Prayag Jain <prayagjain2@gmail.com>
+# SPDX-FileCopyrightText: 2026 illozz
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Modern Clock for Noctalia Shell.
+#
+# Modified port of the KDE Plasma "Modern Clock" widget by Prayag Jain:
+# https://github.com/Prayag2/kde_modernclock
+# Changes for Noctalia Shell made 2026-12-21.
+# The widget renders the weekday in Anurati, the date and time in Poppins, and
+# exposes the same appearance controls as the Plasma applet.
+
+id          = "illozz/modern-clock"
+name        = "Modern Clock"
+version     = "1.0.0"
+plugin_api  = 3
+author      = "illozz"
+license     = "GPL-3.0-only"
+icon        = "clock"
+description = "A modern desktop clock ported from the KDE Modern Clock widget: Anurati weekday, Poppins date and time, with the original appearance controls."
+tags        = ["clock", "desktop", "time", "date", "minimal"]
+dependencies = []
+
+[[desktop_widget]]
+id    = "clock"
+entry = "clock.luau"
+
+  # ── Host panel surface ───────────────────────────────────────────────────
+  # The KDE widget is transparent with a shadow; keep the host background off
+  # by default while still exposing Noctalia's standard background controls.
+
+  [[desktop_widget.setting]]
+  key             = "background"
+  type            = "bool"
+  label_key       = "settings.background.label"
+  description_key = "settings.background.description"
+  default         = false
+
+  [[desktop_widget.setting]]
+  key             = "background_color"
+  type            = "color"
+  label_key       = "settings.background_color.label"
+  description_key = "settings.background_color.description"
+  default         = "surface"
+  visible_when    = { key = "background", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "background_opacity"
+  type            = "double"
+  label_key       = "settings.background_opacity.label"
+  description_key = "settings.background_opacity.description"
+  default         = 0.8
+  min             = 0.0
+  max             = 1.0
+  step            = 0.01
+  visible_when    = { key = "background", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "background_radius"
+  type            = "int"
+  label_key       = "settings.background_radius.label"
+  description_key = "settings.background_radius.description"
+  default         = 12
+  min             = 0
+  max             = 48
+  step            = 1
+  visible_when    = { key = "background", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "background_padding"
+  type            = "int"
+  label_key       = "settings.background_padding.label"
+  description_key = "settings.background_padding.description"
+  default         = 10
+  min             = 0
+  max             = 32
+  step            = 1
+  visible_when    = { key = "background", values = ["true"] }
+
+  # ── Day ──────────────────────────────────────────────────────────────────
+
+  [[desktop_widget.setting]]
+  key             = "show_day"
+  type            = "bool"
+  label_key       = "settings.show_day.label"
+  description_key = "settings.show_day.description"
+  default         = true
+
+  [[desktop_widget.setting]]
+  key             = "day_font_size"
+  type            = "int"
+  label_key       = "settings.day_font_size.label"
+  description_key = "settings.day_font_size.description"
+  default         = 72
+  min             = 8
+  max             = 300
+  step            = 1
+  visible_when    = { key = "show_day", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "day_letter_spacing"
+  type            = "int"
+  label_key       = "settings.day_letter_spacing.label"
+  description_key = "settings.day_letter_spacing.description"
+  default         = 17
+  min             = 0
+  max             = 100
+  step            = 1
+  visible_when    = { key = "show_day", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "day_font_color"
+  type            = "color"
+  label_key       = "settings.day_font_color.label"
+  description_key = "settings.day_font_color.description"
+  default         = "#FFFFFF"
+  visible_when    = { key = "show_day", values = ["true"] }
+
+  # ── Date ─────────────────────────────────────────────────────────────────
+
+  [[desktop_widget.setting]]
+  key             = "show_date"
+  type            = "bool"
+  label_key       = "settings.show_date.label"
+  description_key = "settings.show_date.description"
+  default         = true
+
+  [[desktop_widget.setting]]
+  key             = "date_font_size"
+  type            = "int"
+  label_key       = "settings.date_font_size.label"
+  description_key = "settings.date_font_size.description"
+  default         = 19
+  min             = 6
+  max             = 200
+  step            = 1
+  visible_when    = { key = "show_date", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "date_letter_spacing"
+  type            = "int"
+  label_key       = "settings.date_letter_spacing.label"
+  description_key = "settings.date_letter_spacing.description"
+  default         = 3
+  min             = 0
+  max             = 100
+  step            = 1
+  visible_when    = { key = "show_date", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "date_format"
+  type            = "string"
+  label_key       = "settings.date_format.label"
+  description_key = "settings.date_format.description"
+  default         = "dd MMM yyyy"
+  visible_when    = { key = "show_date", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "date_font_color"
+  type            = "color"
+  label_key       = "settings.date_font_color.label"
+  description_key = "settings.date_font_color.description"
+  default         = "#FFFFFF"
+  visible_when    = { key = "show_date", values = ["true"] }
+
+  # ── Time ─────────────────────────────────────────────────────────────────
+
+  [[desktop_widget.setting]]
+  key             = "show_time"
+  type            = "bool"
+  label_key       = "settings.show_time.label"
+  description_key = "settings.show_time.description"
+  default         = true
+
+  [[desktop_widget.setting]]
+  key             = "time_font_size"
+  type            = "int"
+  label_key       = "settings.time_font_size.label"
+  description_key = "settings.time_font_size.description"
+  default         = 19
+  min             = 6
+  max             = 200
+  step            = 1
+  visible_when    = { key = "show_time", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "time_letter_spacing"
+  type            = "int"
+  label_key       = "settings.time_letter_spacing.label"
+  description_key = "settings.time_letter_spacing.description"
+  default         = 3
+  min             = 0
+  max             = 100
+  step            = 1
+  visible_when    = { key = "show_time", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "use_24_hour_format"
+  type            = "bool"
+  label_key       = "settings.use_24_hour_format.label"
+  description_key = "settings.use_24_hour_format.description"
+  default         = true
+  visible_when    = { key = "show_time", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "time_character"
+  type            = "string"
+  label_key       = "settings.time_character.label"
+  description_key = "settings.time_character.description"
+  default         = "-"
+  visible_when    = { key = "show_time", values = ["true"] }
+
+  [[desktop_widget.setting]]
+  key             = "time_font_color"
+  type            = "color"
+  label_key       = "settings.time_font_color.label"
+  description_key = "settings.time_font_color.description"
+  default         = "#FFFFFF"
+  visible_when    = { key = "show_time", values = ["true"] }
