@@ -1,0 +1,38 @@
+# Webapp Maker for Noctalia Shell.
+#
+# Based on the community plugin umedbazarov/webapp-maker (MIT), with a bar
+# widget and a panel attached to the clicked widget added for illozz.
+
+id = "illozz/webapp-maker"
+name = "Webapp Maker"
+version = "1.0.0"
+plugin_api = 9
+author = "illozz"
+license = "MIT"
+icon = "world-plus"
+description = "Turn websites into desktop apps: a bar button opens a panel that creates a launcher entry with the site's icon, opening in its own browser app window."
+dependencies = ["bash", "chmod", "cp", "curl", "file", "grep", "head", "mkdir", "rm", "sed", "setsid", "tr", "xdg-settings"]
+tags = ["bar", "panel", "utility"]
+
+[[setting]]
+key = "env_file"
+type = "string"
+label_key = "settings.env_file.label"
+description_key = "settings.env_file.description"
+default = ""
+advanced = true
+
+# The widget shows the Webapp Maker button in the bar. Clicking it toggles the
+# panel below; the panel opens attached to the clicked widget.
+[[widget]]
+id = "bar"
+entry = "bar.luau"
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 440
+height = 560
+placement = "attached"
+position = "auto"
+open_near_click = true

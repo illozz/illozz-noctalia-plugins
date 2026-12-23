@@ -1,126 +1,84 @@
-# Modern Clock for Noctalia
+# illozz Noctalia Plugins
 
-A [Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell) desktop
-widget port of the KDE Plasma **Modern Clock** widget by
-[Prayag Jain](https://github.com/Prayag2/kde_modernclock). It shows an
-uppercase weekday in Anurati above an uppercase date and a time line in
-Poppins, with the same show/hide, size, spacing, colour, format and decoration
-controls as the Plasma applet.
+A [Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell) plugin source
+containing widgets and tools by illozz.
 
-The time uses the 24-hour format by default.
+| Plugin | ID | Entry types | Minimum plugin API | Licence |
+| --- | --- | --- | --- | --- |
+| [Modern Clock](modern-clock/README.md) | `illozz/modern-clock` | Desktop widget | 3 | GPL-3.0-only |
+| [Webapp Maker](webapp-maker/README.md) | `illozz/webapp-maker` | Bar widget, panel | 9 | MIT |
 
-## Repository layout
-
-This repository is a Noctalia plugin source. The plugin itself lives in the
-`modern-clock/` directory and contains only the files needed at runtime.
-
-| Field | Value |
-| --- | --- |
-| Plugin ID | `illozz/modern-clock` |
-| Plugin directory | `modern-clock/` |
-| Desktop widget | `clock` |
-| Licence | `GPL-3.0-only` |
-
-## Requirements
-
-- Noctalia Shell with plugin API 3 or newer (Noctalia v5 and Noctalia KWE).
-- No external commands or packages. Both fonts are bundled.
+Both plugins are tested with Noctalia v5.6.0. Modern Clock also works with the
+KineticWE `noctalia-kwe` fork.
 
 ## Installation
 
-Point a Noctalia path source at this repository root (the directory that
-contains the `modern-clock/` plugin folder), then enable the plugin:
+This repository is a Noctalia plugin source: each plugin lives in the
+directory matching the part of its ID after the slash.
+
+Point a Noctalia path source at the repository root, then enable the plugins
+you want:
 
 ```sh
-noctalia msg plugins source add illozz path /path/to/illozz-noctalia-modernclock
+noctalia msg plugins source add illozz path /path/to/illozz-noctalia-plugins
 noctalia msg plugins enable illozz/modern-clock
+noctalia msg plugins enable illozz/webapp-maker
 ```
 
-For KineticWE's `noctalia-kwe` fork, use the same commands with `noctalia-kwe`.
-
-After publishing this repository to GitHub, it can also be added as a git
-source:
+Or add the GitHub repository as a git source:
 
 ```sh
-noctalia msg plugins source add illozz git https://github.com/<your-user>/illozz-noctalia-modernclock
+noctalia msg plugins source add illozz git https://github.com/illozz/illozz-noctalia-plugins
 noctalia msg plugins enable illozz/modern-clock
+noctalia msg plugins enable illozz/webapp-maker
 ```
 
-Add the widget to the desktop and position it in the desktop-widget editor:
+Adding the source once makes every plugin in this repository available; each
+plugin still has to be enabled individually.
 
-```sh
-noctalia msg desktop-widgets-toggle-edit
-noctalia msg desktop-widgets-exit
+- **Modern Clock** is added as a desktop widget. See its
+  [README](modern-clock/README.md) for settings and usage.
+- **Webapp Maker** is added from the Add-widget picker as a bar widget, then
+  opens its maker panel attached to the clicked widget. See its
+  [README](webapp-maker/README.md) for usage, requirements and the web-app
+  install details.
+
+## Repository layout
+
+```text
+.
+├── catalog.toml             # plugin index for Noctalia plugin sources
+├── modern-clock/            # illozz/modern-clock
+│   ├── LICENSE              # GPL-3.0-only
+│   ├── NOTICE
+│   ├── README.md
+│   ├── plugin.toml
+│   └── …
+└── webapp-maker/            # illozz/webapp-maker
+    ├── LICENSE              # MIT
+    ├── README.md
+    ├── plugin.toml
+    ├── bar.luau
+    ├── panel.luau
+    ├── scripts/
+    └── translations/
 ```
 
-The widget is transparent by default, matching the KDE original. Turn on
-**Background** in its settings to use Noctalia's rounded panel surface. The
-widget requests a one-second tick and redraws when the minute, day or date
-changes.
+`catalog.toml` lists every plugin with its manifest metadata so Noctalia can
+index the repository without loading the plugins. Each plugin's `plugin.toml`
+is authoritative.
 
-## Settings
+## Licences
 
-All settings live on the `clock` desktop-widget entry and can be changed per
-widget instance in the desktop-widget editor.
+The plugins keep their own licences inside their directories:
 
-| Setting | Type | Default | Description |
-| --- | --- | --- | --- |
-| `background` | `bool` | `false` | Draw Noctalia's host panel surface behind the clock. |
-| `background_color` | `color` | `surface` | Host panel fill colour, used when `background` is on. |
-| `background_opacity` | `double` | `0.8` | Host panel opacity from 0 to 1. |
-| `background_radius` | `int` | `12` | Host panel corner radius in logical pixels. |
-| `background_padding` | `int` | `10` | Space between the host panel edge and the clock text. |
-| `show_day` | `bool` | `true` | Show the weekday line. |
-| `day_font_size` | `int` | `72` | Weekday font size in logical pixels. |
-| `day_letter_spacing` | `int` | `17` | Extra pixels between weekday characters. |
-| `day_font_color` | `color` | `#FFFFFF` | Weekday colour. |
-| `show_date` | `bool` | `true` | Show the date line. |
-| `date_font_size` | `int` | `19` | Date font size in logical pixels. |
-| `date_letter_spacing` | `int` | `3` | Extra pixels between date characters. |
-| `date_format` | `string` | `dd MMM yyyy` | Qt-style date pattern or Noctalia strftime pattern. |
-| `date_font_color` | `color` | `#FFFFFF` | Date colour. |
-| `show_time` | `bool` | `true` | Show the time line. |
-| `time_font_size` | `int` | `19` | Time font size in logical pixels. |
-| `time_letter_spacing` | `int` | `3` | Extra pixels between time characters. |
-| `use_24_hour_format` | `bool` | `true` | Use a 24-hour clock (default). Turn off for 12-hour time with AM/PM. |
-| `time_character` | `string` | `-` | Text placed on both sides of the time; empty disables it. |
-| `time_font_color` | `color` | `#FFFFFF` | Time colour. |
+- **Modern Clock** is licensed under **GPL-3.0-only**. See
+  [modern-clock/LICENSE](modern-clock/LICENSE) and
+  [modern-clock/NOTICE](modern-clock/NOTICE). Its bundled Poppins font is under
+  the SIL Open Font License 1.1; see
+  [modern-clock/fonts/Poppins-OFL.txt](modern-clock/fonts/Poppins-OFL.txt).
+- **Webapp Maker** is licensed under the **MIT** licence. See
+  [webapp-maker/LICENSE](webapp-maker/LICENSE).
 
-### Date format
-
-The default `dd MMM yyyy` keeps the KDE widget's Qt date syntax. Common Qt
-tokens are translated to Noctalia's strftime syntax before formatting:
-
-| Qt token | Meaning |
-| --- | --- |
-| `d`, `dd`, `ddd`, `dddd` | Day without padding, zero-padded day, short and full weekday name |
-| `M`, `MM`, `MMM`, `MMMM` | Month without padding, zero-padded month, short and full month name |
-| `yy`, `yyyy` | Two- and four-digit year |
-| `H`, `HH`, `h`, `hh`, `m`, `mm`, `s`, `ss`, `A`, `a`, `AP`, `ap` | Time tokens, if used in the date pattern |
-
-Patterns that already contain `%` tokens (for example `%d %b %Y`) or a chrono
-field (`{:%d %b %Y}`) are passed straight to `noctalia.formatTime()`. The date
-and weekday are always shown uppercase, as in the Plasma widget.
-
-## Notes
-
-- The clock is rendered entirely with Noctalia's declarative `ui.*` controls.
-  Noctalia's labels have no letter-spacing prop, so spaced lines are drawn as a
-  row of per-character labels with the configured gap.
-- There are no network calls, subprocesses, background services or filesystem
-  writes. The only files shipped are the manifest, the Luau entry and helper,
-  translations, bundled fonts and the repository notices.
-- Anurati (`modern-clock/fonts/Anurati.otf`) and Poppins
-  (`modern-clock/fonts/Poppins.ttf`) are taken from the original KDE widget
-  repository. Poppins is distributed under the SIL Open Font License 1.1; see
-  `modern-clock/fonts/Poppins-OFL.txt`.
-
-## Credits and Licence
-
-Original KDE Plasma widget, design and bundled fonts by
-[Prayag Jain](https://github.com/Prayag2/kde_modernclock). This Noctalia port
-was modified from that work for Noctalia Shell on 2026-12-21 by illozz.
-
-This project is licensed under **GPL-3.0-only**. See [LICENSE](LICENSE) for the
-full licence text and [NOTICE](NOTICE) for the copyright, attribution and
-bundled-font notices.
+There is no single licence covering the whole repository; the licence of the
+plugin directory you use applies to that plugin.

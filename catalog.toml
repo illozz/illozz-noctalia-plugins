@@ -1,4 +1,4 @@
-# Generated plugin catalog for Noctalia plugin sources.
+# Plugin catalog for the shared illozz Noctalia plugin source.
 # The per-plugin plugin.toml remains authoritative.
 
 [[plugin]]
@@ -12,3 +12,15 @@ description  = "A modern desktop clock ported from the KDE Modern Clock widget: 
 plugin_api   = 3
 tags         = ["clock", "desktop", "time", "date", "minimal"]
 dependencies = []
+
+[[plugin]]
+id           = "illozz/webapp-maker"
+name         = "Webapp Maker"
+version      = "1.0.0"
+author       = "illozz"
+license      = "MIT"
+icon         = "world-plus"
+description  = "Turn websites into desktop apps: a bar button opens a panel that creates a launcher entry with the site's icon, opening in its own browser app window."
+plugin_api   = 9
+tags         = ["bar", "panel", "utility"]
+dependencies = ["bash", "chmod", "cp", "curl", "file", "grep", "head", "mkdir", "rm", "sed", "setsid", "tr", "xdg-settings"]

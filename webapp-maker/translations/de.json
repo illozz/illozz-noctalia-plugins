@@ -1,0 +1,31 @@
+{
+  "bar_tooltip": "Web-App erstellen",
+  "btn_create": "Erstellen",
+  "err_failed": "webapp-install ist fehlgeschlagen, siehe Noctalia-Log",
+  "err_remove_failed": "Entfernen fehlgeschlagen, siehe Noctalia-Log",
+  "err_required": "Name und URL sind erforderlich",
+  "err_slash": "Name darf kein \"/\" enthalten",
+  "err_timeout": "webapp-install hat das Zeitlimit überschritten",
+  "field_flags": "Chromium-Startparameter (optional)",
+  "field_flags_ph": "--proxy-server=http://127.0.0.1:1080 --incognito …",
+  "field_icon": "Icon: URL oder Dateipfad (leer = von Website laden)",
+  "field_icon_ph": "https://…/icon.png oder /path/icon.png",
+  "field_name": "Name",
+  "field_name_ph": "Meine Web-App",
+  "field_url": "URL",
+  "field_url_ph": "example.com (https wird automatisch ergänzt)",
+  "installed_empty": "Noch nichts erstellt",
+  "installed_title": "Installiert",
+  "ok_created": "„{name}“ erstellt – jetzt in der App-Liste",
+  "ok_removed": "„{name}“ entfernt",
+  "settings": {
+    "env_file": {
+      "description": "Wird vor Installations- und Startbefehlen eingelesen – z. B. eine Datei, die HTTPS_PROXY exportiert, damit Website-Icons über einen Proxy geladen werden. Leer = keine.",
+      "label": "Umgebungsdatei"
+    }
+  },
+  "status_busy": "Wird erstellt – Icon wird geladen …",
+  "tip_close": "Schließen",
+  "tip_remove": "Launcher und Icon entfernen",
+  "title": "Neue Web-App"
+}
