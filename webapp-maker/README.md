@@ -87,6 +87,15 @@ and any other application menu. It can then be pinned to the Noctalia dock or
 a bar taskbar like any other application. The maker widget itself is a bar
 widget; the dock only accepts application entries.
 
+Chromium `--app` windows on Wayland do not use the launcher's filename as their
+window identity: the app_id is derived from the browser, URL and profile (for
+example `chrome-claude.ai__new-Default`). The generated `.desktop` entry stores
+that identity in `StartupWMClass`, and its launch flags include a matching
+`--class` and `--profile-directory=Default` (unless you supply your own
+`--profile-directory`), so the dock shows the right icon and a pinned web app
+can be started again from the dock. Web apps installed by an older version
+lack this metadata: remove and create them again to update their launchers.
+
 The **Installed** section at the bottom lists every web app this mechanism
 created (and only those — regular applications are never touched); the trash
 button removes the launcher and its icon.
@@ -117,7 +126,9 @@ afterwards is a matter of deleting their `.desktop` files.
   under `~/.local/share/icons/hicolor/256x256/apps/`, and a copy of the launch
   script in the plugin's data directory. Values written into `.desktop` files
   are escaped per the freedesktop spec (both string and Exec quoting), and app
-  names may not contain `/`.
+  names may not contain `/`. `StartupWMClass` is set to the Chromium Wayland
+  app_id (`<browser>-<host>__<path>-<profile>`) so the dock can resolve the
+  running window and its pinned launcher.
 - **No privileges.** Everything runs as the user; nothing touches system
   configuration.
 - Removal only ever deletes launchers whose `Exec` runs the plugin's launch

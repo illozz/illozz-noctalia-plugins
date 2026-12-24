@@ -143,9 +143,157 @@ desktop_exec_arg() {
   printf '"%s"' "$escaped"
 }
 
+# Desktop environments match a running window to the .desktop entry by the
+# window's app_id (Wayland) or WM_CLASS (X11). Chromium-family --app windows
+# don't use the launcher's filename as their identity: on Wayland Chromium
+# derives an app_id from the browser, URL and profile, e.g.
+#   chrome-claude.ai__new-Default
+# (GetXdgAppIdForWebApp in Chromium's shell_integration_linux.cc). Advertise
+# that identity as StartupWMClass so docks and taskbars resolve the launcher
+# (proper icon) and can pin/reopen it instead of storing an unresolvable id.
+resolve_browser() {
+  local browser candidate
+  browser=$(xdg-settings get default-web-browser 2>/dev/null || true)
+  case $browser in
+    chromium* | chrome* | google-chrome* | brave* | microsoft-edge* | opera* | vivaldi* | helium*) ;;
+    *) browser="" ;;
+  esac
+  BROWSER_ID=$browser
+  BROWSER_BIN=""
+  if [[ -n $browser ]]; then
+    BROWSER_BIN=$(sed -n 's/^Exec=\([^ ]*\).*/\1/p' \
+      "$HOME/.local/share/applications/$browser" "/usr/share/applications/$browser" 2>/dev/null | head -1)
+  fi
+  if [[ -z $BROWSER_BIN ]]; then
+    for candidate in chromium google-chrome-stable google-chrome brave vivaldi microsoft-edge-stable; do
+      if command -v "$candidate" >/dev/null; then
+        BROWSER_BIN=$candidate
+        break
+      fi
+    done
+  fi
+}
+
+chromium_app_id_prefix() {
+  local hint="${BROWSER_ID,,} ${BROWSER_BIN,,}"
+  case $hint in
+    *vivaldi*) printf 'vivaldi' ;;
+    *brave*) printf 'brave' ;;
+    *microsoft-edge* | *msedge*) printf 'msedge' ;;
+    *opera*) printf 'opera' ;;
+    *yandex*) printf 'yandex' ;;
+    *) printf 'chrome' ;;
+  esac
+}
+
+normalize_url_path() {
+  local path="$1"
+  local had_trailing=0
+  local -a segments=() out=()
+  local i segment result
+  [[ $path == */ ]] && had_trailing=1
+  local IFS='/'
+  read -r -a segments <<< "$path"
+  for ((i = 0; i < ${#segments[@]}; i++)); do
+    segment=${segments[$i]}
+    case $segment in
+      .)
+        ((i + 1 == ${#segments[@]})) && had_trailing=1
+        ;;
+      ..)
+        if ((${#out[@]} > 1)); then
+          out=("${out[@]:0:${#out[@]}-1}")
+        fi
+        ((i + 1 == ${#segments[@]})) && had_trailing=1
+        ;;
+      *)
+        out+=("$segment")
+        ;;
+    esac
+  done
+  ((had_trailing)) && out+=("")
+  result="${out[*]}"
+  [[ -z $result ]] && result="/"
+  printf '%s' "$result"
+}
+
+chromium_wayland_app_id() {
+  local url="$1" prefix="$2" profile="$3"
+  local rest authority host path id
+  rest=${url#*://}
+  rest=${rest%%#*}
+  rest=${rest%%\?*}
+  if [[ $rest == */* ]]; then
+    authority=${rest%%/*}
+    path=/${rest#*/}
+  else
+    authority=$rest
+    path=/
+  fi
+  authority=${authority##*@}
+  if [[ $authority == \[*\]* ]]; then
+    local tail=${authority#*\]}
+    host=${authority%"$tail"}
+  else
+    host=${authority%%:*}
+  fi
+  host=${host,,}
+  path=$(normalize_url_path "$path")
+  id="${prefix}-${host}_${path}-${profile}"
+  id=${id//\//_}
+  id=${id// /_}
+  printf '%s' "$id"
+}
+
+resolve_browser
+
+extra_flags=()
+if [[ -n $EXTRA_FLAGS ]]; then
+  IFS=$' \t\n' read -r -a extra_flags <<< "$EXTRA_FLAGS"
+fi
+
+PROFILE_DIR=""
+HAS_CLASS_FLAG=0
+for ((i = 0; i < ${#extra_flags[@]}; i++)); do
+  flag=${extra_flags[$i]}
+  case $flag in
+    --profile-directory=*)
+      value=${flag#*=}
+      [[ -n $value ]] && PROFILE_DIR=$value
+      ;;
+    --profile-directory)
+      if ((i + 1 < ${#extra_flags[@]})); then
+        value=${extra_flags[$((i + 1))]}
+        [[ -n $value ]] && PROFILE_DIR=$value
+      fi
+      ;;
+    --class=* | --class)
+      HAS_CLASS_FLAG=1
+      ;;
+  esac
+done
+
+# Without an explicit profile Chromium picks the last-used one, which changes
+# the app_id over time. Pin the default profile so StartupWMClass stays valid;
+# an explicit --profile-directory flag is kept and reflected in the app_id.
+if [[ -z $PROFILE_DIR ]]; then
+  PROFILE_DIR="Default"
+  extra_flags=("--profile-directory=$PROFILE_DIR" "${extra_flags[@]}")
+fi
+PROFILE_SUFFIX=${PROFILE_DIR//\//_}
+PROFILE_SUFFIX=${PROFILE_SUFFIX// /_}
+
+WAYLAND_APP_ID=$(chromium_wayland_app_id "$APP_URL" "$(chromium_app_id_prefix)" "$PROFILE_SUFFIX")
+
+# --class keeps X11 (and Chromium builds that let it override Wayland's
+# app_id) aligned with the same identity. Older Wayland builds ignore it.
+if ((!HAS_CLASS_FLAG)); then
+  extra_flags=("--class=$WAYLAND_APP_ID" "${extra_flags[@]}")
+fi
+
 EXEC_COMMAND="$(desktop_exec_arg "$LAUNCHER") $(desktop_exec_arg "$APP_URL")"
-# Flags split on whitespace; each becomes its own quoted Exec argument.
-for flag in $EXTRA_FLAGS; do
+# Each flag becomes its own quoted Exec argument.
+for flag in "${extra_flags[@]}"; do
   EXEC_COMMAND+=" $(desktop_exec_arg "$flag")"
 done
 
@@ -155,6 +303,7 @@ DESKTOP_FILE="$DESKTOP_DIR/$APP_NAME.desktop"
 name_field=$(desktop_string_escape "$APP_NAME")
 exec_field=$(desktop_string_escape "$EXEC_COMMAND")
 icon_field=$(desktop_string_escape "$ICON_VALUE")
+wmclass_field=$(desktop_string_escape "$WAYLAND_APP_ID")
 
 cat >"$DESKTOP_FILE" <<EOF
 [Desktop Entry]
@@ -166,6 +315,7 @@ Terminal=false
 Type=Application
 Icon=$icon_field
 StartupNotify=true
+StartupWMClass=$wmclass_field
 EOF
 
 chmod +x "$DESKTOP_FILE"
