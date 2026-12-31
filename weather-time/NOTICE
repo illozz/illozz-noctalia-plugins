@@ -1,0 +1,33 @@
+Weather for Noctalia Shell
+==========================
+
+Original work
+-------------
+LGL Weather (Weather & Time), a Noctalia plugin:
+
+  Copyright (C) 2026 LinuxGamerLife
+  https://github.com/linuxgamerlife/lgl-noctalia-widgets
+
+Modified version
+----------------
+Changes for this version made on 2026-12-31:
+
+  Copyright (C) 2026 illozz
+
+This is a modified version of the original work. It is not affiliated with or
+endorsed by the original authors. Changes in this version: the plugin ID is
+`illozz/weather-time`; the desktop card and bar widget offer an optional clock
+(disabled by default); and the service adds a startup workaround for KineticWE
+5.8.0, where the wallpaper surface is created after desktop widgets on the same
+layer and covers them.
+
+License
+-------
+The original work and this modified version are distributed under the MIT
+License. See the LICENSE file in this directory.
+
+Weather data
+------------
+Weather and city search data are provided by Open-Meteo
+(https://open-meteo.com/) under CC BY 4.0
+(https://open-meteo.com/en/license).

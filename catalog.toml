@@ -26,6 +26,18 @@ tags         = ["bar", "panel", "utility"]
 dependencies = ["bash", "chmod", "cp", "curl", "file", "grep", "head", "mkdir", "rm", "sed", "setsid", "tr", "xdg-settings"]
 
 [[plugin]]
+id           = "illozz/weather-time"
+name         = "Weather"
+version      = "0.4.0"
+author       = "LinuxGamerLife (modified by illozz)"
+license      = "MIT"
+icon         = "weather-cloud-sun"
+description  = "Manual-location weather forecast with current conditions, an optional clock and a full-bleed procedural weather scene."
+plugin_api   = 24
+tags         = ["weather", "forecast", "clock", "time", "desktop", "bar", "panel"]
+dependencies = []
+
+[[plugin]]
 id           = "illozz/modern-sysmonitor-plus"
 name         = "Modern SysMonitor Plus"
 version      = "2.1.0"

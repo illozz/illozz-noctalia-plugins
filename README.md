@@ -8,9 +8,10 @@ containing widgets and tools by illozz.
 | [Modern Clock](modern-clock/README.md) | `illozz/modern-clock` | Desktop widget | 3 | GPL-3.0-only |
 | [Webapp Maker](webapp-maker/README.md) | `illozz/webapp-maker` | Bar widget, panel | 9 | MIT |
 | [Modern SysMonitor Plus](modern-sysmonitor-plus/README.md) | `illozz/modern-sysmonitor-plus` | Desktop widget, service | 22 | GPL-3.0-or-later |
+| [Weather](weather-time/README.md) | `illozz/weather-time` | Desktop widget, bar widget, panel, service | 24 | MIT |
 
-The plugins are tested with Noctalia v5.6.0. Modern Clock and Modern
-SysMonitor Plus also work with the KineticWE `noctalia-kwe` fork.
+The plugins are tested with Noctalia v5.6.0. Modern Clock, Modern SysMonitor
+Plus and Weather also work with the KineticWE `noctalia-kwe` fork.
 
 ## Installation
 
@@ -25,6 +26,7 @@ noctalia msg plugins source add illozz path /path/to/illozz-noctalia-plugins
 noctalia msg plugins enable illozz/modern-clock
 noctalia msg plugins enable illozz/webapp-maker
 noctalia msg plugins enable illozz/modern-sysmonitor-plus
+noctalia msg plugins enable illozz/weather-time
 ```
 
 Or add the GitHub repository as a git source:
@@ -34,6 +36,7 @@ noctalia msg plugins source add illozz git https://github.com/illozz/illozz-noct
 noctalia msg plugins enable illozz/modern-clock
 noctalia msg plugins enable illozz/webapp-maker
 noctalia msg plugins enable illozz/modern-sysmonitor-plus
+noctalia msg plugins enable illozz/weather-time
 ```
 
 Adding the source once makes every plugin in this repository available; each
@@ -48,6 +51,10 @@ plugin still has to be enabled individually.
 - **Modern SysMonitor Plus** is added as a desktop widget backed by its own
   poller service. See its [README](modern-sysmonitor-plus/README.md) for
   requirements, settings and usage.
+- **Weather** is added as a desktop card and/or bar widget backed by its own
+  weather service, with a setup panel for choosing a location. An optional clock
+  can be enabled for the card and bar. See its
+  [README](weather-time/README.md) for settings and usage.
 
 ## Repository layout
 
@@ -68,6 +75,19 @@ plugin still has to be enabled individually.
 │   ├── card.luau
 │   ├── service.luau
 │   ├── lib/
+│   └── translations/
+├── weather-time/            # illozz/weather-time
+│   ├── LICENSE              # MIT
+│   ├── NOTICE
+│   ├── PRIVACY.md
+│   ├── README.md
+│   ├── plugin.toml
+│   ├── card.luau
+│   ├── bar.luau
+│   ├── panel.luau
+│   ├── service.luau
+│   ├── lib/
+│   ├── providers/
 │   └── translations/
 └── webapp-maker/            # illozz/webapp-maker
     ├── LICENSE              # MIT
@@ -99,6 +119,11 @@ The plugins keep their own licences inside their directories:
   [modern-sysmonitor-plus/NOTICE](modern-sysmonitor-plus/NOTICE). It is modified
   from LinuxGamerLife's Noctalia port, based on Modern SysMonitor Plus by
   UnsaidSpeech and Modern SysMonitor by Joao Gabriel Medeiros.
+- **Weather** is licensed under the **MIT** licence. See
+  [weather-time/LICENSE](weather-time/LICENSE) and
+  [weather-time/NOTICE](weather-time/NOTICE). It is modified from
+  LinuxGamerLife's LGL Weather plugin. Weather data is provided by Open-Meteo
+  under CC BY 4.0.
 
 There is no single licence covering the whole repository; the licence of the
 plugin directory you use applies to that plugin.
