@@ -7,9 +7,10 @@ containing widgets and tools by illozz.
 | --- | --- | --- | --- | --- |
 | [Modern Clock](modern-clock/README.md) | `illozz/modern-clock` | Desktop widget | 3 | GPL-3.0-only |
 | [Webapp Maker](webapp-maker/README.md) | `illozz/webapp-maker` | Bar widget, panel | 9 | MIT |
+| [Modern SysMonitor Plus](modern-sysmonitor-plus/README.md) | `illozz/modern-sysmonitor-plus` | Desktop widget, service | 22 | GPL-3.0-or-later |
 
-Both plugins are tested with Noctalia v5.6.0. Modern Clock also works with the
-KineticWE `noctalia-kwe` fork.
+The plugins are tested with Noctalia v5.6.0. Modern Clock and Modern
+SysMonitor Plus also work with the KineticWE `noctalia-kwe` fork.
 
 ## Installation
 
@@ -23,6 +24,7 @@ you want:
 noctalia msg plugins source add illozz path /path/to/illozz-noctalia-plugins
 noctalia msg plugins enable illozz/modern-clock
 noctalia msg plugins enable illozz/webapp-maker
+noctalia msg plugins enable illozz/modern-sysmonitor-plus
 ```
 
 Or add the GitHub repository as a git source:
@@ -31,6 +33,7 @@ Or add the GitHub repository as a git source:
 noctalia msg plugins source add illozz git https://github.com/illozz/illozz-noctalia-plugins
 noctalia msg plugins enable illozz/modern-clock
 noctalia msg plugins enable illozz/webapp-maker
+noctalia msg plugins enable illozz/modern-sysmonitor-plus
 ```
 
 Adding the source once makes every plugin in this repository available; each
@@ -42,6 +45,9 @@ plugin still has to be enabled individually.
   opens its maker panel attached to the clicked widget. See its
   [README](webapp-maker/README.md) for usage, requirements and the web-app
   install details.
+- **Modern SysMonitor Plus** is added as a desktop widget backed by its own
+  poller service. See its [README](modern-sysmonitor-plus/README.md) for
+  requirements, settings and usage.
 
 ## Repository layout
 
@@ -54,6 +60,15 @@ plugin still has to be enabled individually.
 │   ├── README.md
 │   ├── plugin.toml
 │   └── …
+├── modern-sysmonitor-plus/  # illozz/modern-sysmonitor-plus
+│   ├── LICENSE              # GPL-3.0-or-later
+│   ├── NOTICE
+│   ├── README.md
+│   ├── plugin.toml
+│   ├── card.luau
+│   ├── service.luau
+│   ├── lib/
+│   └── translations/
 └── webapp-maker/            # illozz/webapp-maker
     ├── LICENSE              # MIT
     ├── README.md
@@ -79,6 +94,11 @@ The plugins keep their own licences inside their directories:
   [modern-clock/fonts/Poppins-OFL.txt](modern-clock/fonts/Poppins-OFL.txt).
 - **Webapp Maker** is licensed under the **MIT** licence. See
   [webapp-maker/LICENSE](webapp-maker/LICENSE).
+- **Modern SysMonitor Plus** is licensed under **GPL-3.0-or-later**. See
+  [modern-sysmonitor-plus/LICENSE](modern-sysmonitor-plus/LICENSE) and
+  [modern-sysmonitor-plus/NOTICE](modern-sysmonitor-plus/NOTICE). It is modified
+  from LinuxGamerLife's Noctalia port, based on Modern SysMonitor Plus by
+  UnsaidSpeech and Modern SysMonitor by Joao Gabriel Medeiros.
 
 There is no single licence covering the whole repository; the licence of the
 plugin directory you use applies to that plugin.

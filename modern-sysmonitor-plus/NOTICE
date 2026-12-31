@@ -1,0 +1,51 @@
+Modern SysMonitor Plus for Noctalia Shell
+=========================================
+
+Original work
+-------------
+Modern SysMonitor, including its original design and code:
+
+  Copyright (C) 2026 Joao Gabriel Medeiros
+  https://github.com/joaogabrielmedeiros/kde_plasma_widgets
+
+Modern SysMonitor Plus, a KDE Plasma 6 widget based on Modern SysMonitor:
+
+  Copyright (C) 2026 UnsaidSpeech
+
+Noctalia adaptation
+-------------------
+LinuxGamerLife adapted and extended Modern SysMonitor Plus into this Noctalia
+plugin and Noctalia KWE port:
+
+  Copyright (C) 2026 LinuxGamerLife
+  https://github.com/linuxgamerlife/lgl-noctalia-widgets
+
+Modified version
+----------------
+Changes for this version made on 2026-12-31:
+
+  Copyright (C) 2026 illozz
+
+This is a modified version of the original work. It is not affiliated with or
+endorsed by the original authors. Changes in this version: the plugin ID is
+`illozz/modern-sysmonitor-plus`, and the poller service adds a startup
+workaround for KineticWE 5.8.0, where the wallpaper surface is created after
+desktop widgets on the same layer and covers them.
+
+License
+-------
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License along with
+this program. If not, see <https://www.gnu.org/licenses/>.
+
+The full licence text is in the LICENSE file in this directory. Earlier
+versions of Modern SysMonitor Plus were distributed under GPL-2.0-or-later,
+which permits use under any later GPL version.
